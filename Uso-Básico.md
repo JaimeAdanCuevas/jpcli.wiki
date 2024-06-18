@@ -1,4 +1,4 @@
-## ## Requisitos
+Requisitos
 Python 3.6 o superior.
 
 
@@ -31,4 +31,3 @@ print("\n\n")
 # Ejemplo para el comando free
 parsed_data = jpcli('free')
 print(json.dumps(parsed_data, indent=2))
-
