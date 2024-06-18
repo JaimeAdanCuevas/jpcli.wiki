@@ -28,3 +28,18 @@ def parse(command_output):
         entry = {headers[i]: values[i] for i in range(len(headers))}
         data.append(entry)
     return data
+
+### main.py
+
+from jpcli.parsers.df_parser import parse as df_parse
+
+def parse_command_output(command_output, parser_name):
+    parsers = {
+        'lsmem': lsmem_parse,
+        'free': free_parse,
+        'df': df_parse,  # Agregar el nuevo analizador aquí
+    }
+    parser = parsers.get(parser_name)
+    if parser is None:
+        raise ValueError(f"No parser found for {parser_name}")
+    return parser(command_output)
